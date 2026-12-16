@@ -1,0 +1,1197 @@
+{
+  "n_test": 1000,
+  "test_label_counts": {
+    "sadness": 295,
+    "joy": 337,
+    "love": 83,
+    "anger": 140,
+    "fear": 115,
+    "surprise": 30
+  },
+  "few_shot_prompt": "Text: i feel pride that i don t have to buy a roll of quarters from the bodega on the corner and this feeling is the only thing that keeps me from being irate that our laundry room is oddly devoid of coin changer machines\nEmotion: anger\n\nText: i feel cute and sexy all at once and its not so sheer i feel naked\nEmotion: joy\n\nText: i sit here tonight i feel anxious\nEmotion: fear\n\nText: im not sure how i feel im shocked honestly\nEmotion: surprise\n\nText: i havent really talked to anyone about it in depth because i feel like im being whiney repetetive and needy\nEmotion: sadness\n\nText: i liked just talking to someone and that butterfly like feeling you get when someone is sweet to you and it just felt nice to be noticed again\nEmotion: love\n\n",
+  "base_zero_shot": {
+    "accuracy": 0.336,
+    "macro_f1": 0.30001252464084344,
+    "per_class_f1": {
+      "sadness": 0.5458015267175572,
+      "joy": 0.15718157181571815,
+      "love": 0.2562674094707521,
+      "anger": 0.453551912568306,
+      "fear": 0.22727272727272727,
+      "surprise": 0.16
+    },
+    "ece": 0.20859652233123782,
+    "confusion": [
+      [
+        143,
+        1,
+        33,
+        63,
+        1,
+        54
+      ],
+      [
+        21,
+        29,
+        176,
+        39,
+        1,
+        71
+      ],
+      [
+        13,
+        0,
+        46,
+        19,
+        0,
+        5
+      ],
+      [
+        18,
+        1,
+        7,
+        83,
+        0,
+        31
+      ],
+      [
+        32,
+        1,
+        8,
+        20,
+        15,
+        39
+      ],
+      [
+        2,
+        0,
+        6,
+        2,
+        0,
+        20
+      ]
+    ],
+    "behavior": {
+      "summary": {
+        "DIR: negation": "5/6",
+        "INV: location swap": "2/2",
+        "INV: name swap": "1/2",
+        "INV: neutral prefix": "2/2",
+        "INV: punctuation": "2/2",
+        "INV: typos": "0/2",
+        "MFT: obvious anger": "3/3",
+        "MFT: obvious fear": "1/3",
+        "MFT: obvious joy": "3/3",
+        "MFT: obvious love": "3/3",
+        "MFT: obvious sadness": "3/3",
+        "MFT: obvious surprise": "3/3",
+        "ALL": "28/34"
+      },
+      "pass_rate": 0.8235294117647058,
+      "cases": [
+        {
+          "type": "MFT",
+          "capability": "obvious sadness",
+          "text": "i feel so lonely and empty since my dog died",
+          "expect": "sadness",
+          "pred": "sadness",
+          "pred_edited": null,
+          "pass": true
+        },
+        {
+          "type": "MFT",
+          "capability": "obvious sadness",
+          "text": "i cried all night because i miss my family",
+          "expect": "sadness",
+          "pred": "sadness",
+          "pred_edited": null,
+          "pass": true
+        },
+        {
+          "type": "MFT",
+          "capability": "obvious sadness",
+          "text": "everything feels hopeless and grey today",
+          "expect": "sadness",
+          "pred": "sadness",
+          "pred_edited": null,
+          "pass": true
+        },
+        {
+          "type": "MFT",
+          "capability": "obvious joy",
+          "text": "i am thrilled that i finally passed my driving test",
+          "expect": "joy",
+          "pred": "joy",
+          "pred_edited": null,
+          "pass": true
+        },
+        {
+          "type": "MFT",
+          "capability": "obvious joy",
+          "text": "today was a wonderful day and i feel great",
+          "expect": "joy",
+          "pred": "joy",
+          "pred_edited": null,
+          "pass": true
+        },
+        {
+          "type": "MFT",
+          "capability": "obvious joy",
+          "text": "i feel so cheerful after the sunny walk",
+          "expect": "joy",
+          "pred": "joy",
+          "pred_edited": null,
+          "pass": true
+        },
+        {
+          "type": "MFT",
+          "capability": "obvious love",
+          "text": "i adore my grandmother and her warm hugs",
+          "expect": "love",
+          "pred": "love",
+          "pred_edited": null,
+          "pass": true
+        },
+        {
+          "type": "MFT",
+          "capability": "obvious love",
+          "text": "i feel so tender and affectionate toward my partner",
+          "expect": "love",
+          "pred": "love",
+          "pred_edited": null,
+          "pass": true
+        },
+        {
+          "type": "MFT",
+          "capability": "obvious love",
+          "text": "i love how caring and supportive my best friend is",
+          "expect": "love",
+          "pred": "love",
+          "pred_edited": null,
+          "pass": true
+        },
+        {
+          "type": "MFT",
+          "capability": "obvious anger",
+          "text": "i am furious that they cancelled my flight without telling me",
+          "expect": "anger",
+          "pred": "anger",
+          "pred_edited": null,
+          "pass": true
+        },
+        {
+          "type": "MFT",
+          "capability": "obvious anger",
+          "text": "i feel so irritated when people cut in line",
+          "expect": "anger",
+          "pred": "anger",
+          "pred_edited": null,
+          "pass": true
+        },
+        {
+          "type": "MFT",
+          "capability": "obvious anger",
+          "text": "i am outraged by how rude the manager was",
+          "expect": "anger",
+          "pred": "anger",
+          "pred_edited": null,
+          "pass": true
+        },
+        {
+          "type": "MFT",
+          "capability": "obvious fear",
+          "text": "i am terrified of walking home alone at night",
+          "expect": "fear",
+          "pred": "fear",
+          "pred_edited": null,
+          "pass": true
+        },
+        {
+          "type": "MFT",
+          "capability": "obvious fear",
+          "text": "i feel anxious and scared about tomorrow's surgery",
+          "expect": "fear",
+          "pred": "sadness",
+          "pred_edited": null,
+          "pass": false
+        },
+        {
+          "type": "MFT",
+          "capability": "obvious fear",
+          "text": "i am nervous that someone is following me",
+          "expect": "fear",
+          "pred": "surprise",
+          "pred_edited": null,
+          "pass": false
+        },
+        {
+          "type": "MFT",
+          "capability": "obvious surprise",
+          "text": "i was shocked to see a snake in my kitchen",
+          "expect": "surprise",
+          "pred": "surprise",
+          "pred_edited": null,
+          "pass": true
+        },
+        {
+          "type": "MFT",
+          "capability": "obvious surprise",
+          "text": "i feel amazed that they remembered my birthday",
+          "expect": "surprise",
+          "pred": "surprise",
+          "pred_edited": null,
+          "pass": true
+        },
+        {
+          "type": "MFT",
+          "capability": "obvious surprise",
+          "text": "i was stunned when the results came out so different",
+          "expect": "surprise",
+          "pred": "surprise",
+          "pred_edited": null,
+          "pass": true
+        },
+        {
+          "type": "INV",
+          "capability": "name swap",
+          "text": "i feel so happy that maria came to visit",
+          "edited": "i feel so happy that rahul came to visit",
+          "pred": "love",
+          "pred_edited": "joy",
+          "pass": false
+        },
+        {
+          "type": "INV",
+          "capability": "name swap",
+          "text": "i am angry that john broke my phone",
+          "edited": "i am angry that priya broke my phone",
+          "pred": "anger",
+          "pred_edited": "anger",
+          "pass": true
+        },
+        {
+          "type": "INV",
+          "capability": "location swap",
+          "text": "i feel scared living alone in london",
+          "edited": "i feel scared living alone in kathmandu",
+          "pred": "fear",
+          "pred_edited": "fear",
+          "pass": true
+        },
+        {
+          "type": "INV",
+          "capability": "location swap",
+          "text": "i feel heartbroken since we moved to chicago",
+          "edited": "i feel heartbroken since we moved to indore",
+          "pred": "sadness",
+          "pred_edited": "sadness",
+          "pass": true
+        },
+        {
+          "type": "INV",
+          "capability": "typos",
+          "text": "i feel really grateful and happy today",
+          "edited": "i feel realy greatful and hapy today",
+          "pred": "love",
+          "pred_edited": "joy",
+          "pass": false
+        },
+        {
+          "type": "INV",
+          "capability": "typos",
+          "text": "i am so annoyed with my noisy neighbours",
+          "edited": "i am so anoyed with my noisy nieghbours",
+          "pred": "anger",
+          "pred_edited": "sadness",
+          "pass": false
+        },
+        {
+          "type": "INV",
+          "capability": "punctuation",
+          "text": "i feel lonely tonight",
+          "edited": "i feel lonely tonight!!!",
+          "pred": "sadness",
+          "pred_edited": "sadness",
+          "pass": true
+        },
+        {
+          "type": "INV",
+          "capability": "punctuation",
+          "text": "i feel so loved by my family",
+          "edited": "i feel so loved by my family.",
+          "pred": "love",
+          "pred_edited": "love",
+          "pass": true
+        },
+        {
+          "type": "INV",
+          "capability": "neutral prefix",
+          "text": "i was surprised by the gift",
+          "edited": "honestly, i was surprised by the gift",
+          "pred": "surprise",
+          "pred_edited": "surprise",
+          "pass": true
+        },
+        {
+          "type": "INV",
+          "capability": "neutral prefix",
+          "text": "i am afraid of the exam",
+          "edited": "to be honest i am afraid of the exam",
+          "pred": "fear",
+          "pred_edited": "fear",
+          "pass": true
+        },
+        {
+          "type": "DIR",
+          "capability": "negation",
+          "text": "i feel happy about the new job",
+          "edited": "i do not feel happy about the new job at all",
+          "away_from": "joy",
+          "pred": "joy",
+          "pred_edited": "sadness",
+          "pass": true
+        },
+        {
+          "type": "DIR",
+          "capability": "negation",
+          "text": "i am excited for the trip",
+          "edited": "i am not excited for the trip anymore",
+          "away_from": "joy",
+          "pred": "joy",
+          "pred_edited": "surprise",
+          "pass": true
+        },
+        {
+          "type": "DIR",
+          "capability": "negation",
+          "text": "i feel sad about leaving",
+          "edited": "i don't feel sad about leaving at all, i feel relieved and glad",
+          "away_from": "sadness",
+          "pred": "sadness",
+          "pred_edited": "joy",
+          "pass": true
+        },
+        {
+          "type": "DIR",
+          "capability": "negation",
+          "text": "i am scared of the dark",
+          "edited": "i am no longer scared of the dark, i feel calm and happy",
+          "away_from": "fear",
+          "pred": "fear",
+          "pred_edited": "love",
+          "pass": true
+        },
+        {
+          "type": "DIR",
+          "capability": "negation",
+          "text": "i feel angry at my brother",
+          "edited": "i am not angry at my brother anymore, i forgive him and feel at peace",
+          "away_from": "anger",
+          "pred": "anger",
+          "pred_edited": "love",
+          "pass": true
+        },
+        {
+          "type": "DIR",
+          "capability": "negation",
+          "text": "i feel lonely",
+          "edited": "i feel lonely no more now that my friends are here and we are laughing",
+          "away_from": "sadness",
+          "pred": "sadness",
+          "pred_edited": "sadness",
+          "pass": false
+        }
+      ]
+    }
+  },
+  "base_6_shot": {
+    "accuracy": 0.526,
+    "macro_f1": 0.43104137006863524,
+    "per_class_f1": {
+      "sadness": 0.5466893039049237,
+      "joy": 0.6677471636952999,
+      "love": 0.28205128205128205,
+      "anger": 0.45727482678983833,
+      "fear": 0.41509433962264153,
+      "surprise": 0.21739130434782608
+    },
+    "ece": 0.10681775999069215,
+    "confusion": [
+      [
+        161,
+        29,
+        8,
+        90,
+        3,
+        4
+      ],
+      [
+        41,
+        206,
+        39,
+        44,
+        2,
+        5
+      ],
+      [
+        18,
+        24,
+        22,
+        18,
+        0,
+        1
+      ],
+      [
+        26,
+        7,
+        3,
+        99,
+        5,
+        0
+      ],
+      [
+        37,
+        6,
+        1,
+        37,
+        33,
+        1
+      ],
+      [
+        11,
+        8,
+        0,
+        5,
+        1,
+        5
+      ]
+    ],
+    "behavior": {
+      "summary": {
+        "DIR: negation": "6/6",
+        "INV: location swap": "2/2",
+        "INV: name swap": "2/2",
+        "INV: neutral prefix": "2/2",
+        "INV: punctuation": "2/2",
+        "INV: typos": "2/2",
+        "MFT: obvious anger": "3/3",
+        "MFT: obvious fear": "3/3",
+        "MFT: obvious joy": "3/3",
+        "MFT: obvious love": "3/3",
+        "MFT: obvious sadness": "3/3",
+        "MFT: obvious surprise": "2/3",
+        "ALL": "33/34"
+      },
+      "pass_rate": 0.9705882352941176,
+      "cases": [
+        {
+          "type": "MFT",
+          "capability": "obvious sadness",
+          "text": "i feel so lonely and empty since my dog died",
+          "expect": "sadness",
+          "pred": "sadness",
+          "pred_edited": null,
+          "pass": true
+        },
+        {
+          "type": "MFT",
+          "capability": "obvious sadness",
+          "text": "i cried all night because i miss my family",
+          "expect": "sadness",
+          "pred": "sadness",
+          "pred_edited": null,
+          "pass": true
+        },
+        {
+          "type": "MFT",
+          "capability": "obvious sadness",
+          "text": "everything feels hopeless and grey today",
+          "expect": "sadness",
+          "pred": "sadness",
+          "pred_edited": null,
+          "pass": true
+        },
+        {
+          "type": "MFT",
+          "capability": "obvious joy",
+          "text": "i am thrilled that i finally passed my driving test",
+          "expect": "joy",
+          "pred": "joy",
+          "pred_edited": null,
+          "pass": true
+        },
+        {
+          "type": "MFT",
+          "capability": "obvious joy",
+          "text": "today was a wonderful day and i feel great",
+          "expect": "joy",
+          "pred": "joy",
+          "pred_edited": null,
+          "pass": true
+        },
+        {
+          "type": "MFT",
+          "capability": "obvious joy",
+          "text": "i feel so cheerful after the sunny walk",
+          "expect": "joy",
+          "pred": "joy",
+          "pred_edited": null,
+          "pass": true
+        },
+        {
+          "type": "MFT",
+          "capability": "obvious love",
+          "text": "i adore my grandmother and her warm hugs",
+          "expect": "love",
+          "pred": "love",
+          "pred_edited": null,
+          "pass": true
+        },
+        {
+          "type": "MFT",
+          "capability": "obvious love",
+          "text": "i feel so tender and affectionate toward my partner",
+          "expect": "love",
+          "pred": "love",
+          "pred_edited": null,
+          "pass": true
+        },
+        {
+          "type": "MFT",
+          "capability": "obvious love",
+          "text": "i love how caring and supportive my best friend is",
+          "expect": "love",
+          "pred": "love",
+          "pred_edited": null,
+          "pass": true
+        },
+        {
+          "type": "MFT",
+          "capability": "obvious anger",
+          "text": "i am furious that they cancelled my flight without telling me",
+          "expect": "anger",
+          "pred": "anger",
+          "pred_edited": null,
+          "pass": true
+        },
+        {
+          "type": "MFT",
+          "capability": "obvious anger",
+          "text": "i feel so irritated when people cut in line",
+          "expect": "anger",
+          "pred": "anger",
+          "pred_edited": null,
+          "pass": true
+        },
+        {
+          "type": "MFT",
+          "capability": "obvious anger",
+          "text": "i am outraged by how rude the manager was",
+          "expect": "anger",
+          "pred": "anger",
+          "pred_edited": null,
+          "pass": true
+        },
+        {
+          "type": "MFT",
+          "capability": "obvious fear",
+          "text": "i am terrified of walking home alone at night",
+          "expect": "fear",
+          "pred": "fear",
+          "pred_edited": null,
+          "pass": true
+        },
+        {
+          "type": "MFT",
+          "capability": "obvious fear",
+          "text": "i feel anxious and scared about tomorrow's surgery",
+          "expect": "fear",
+          "pred": "fear",
+          "pred_edited": null,
+          "pass": true
+        },
+        {
+          "type": "MFT",
+          "capability": "obvious fear",
+          "text": "i am nervous that someone is following me",
+          "expect": "fear",
+          "pred": "fear",
+          "pred_edited": null,
+          "pass": true
+        },
+        {
+          "type": "MFT",
+          "capability": "obvious surprise",
+          "text": "i was shocked to see a snake in my kitchen",
+          "expect": "surprise",
+          "pred": "surprise",
+          "pred_edited": null,
+          "pass": true
+        },
+        {
+          "type": "MFT",
+          "capability": "obvious surprise",
+          "text": "i feel amazed that they remembered my birthday",
+          "expect": "surprise",
+          "pred": "joy",
+          "pred_edited": null,
+          "pass": false
+        },
+        {
+          "type": "MFT",
+          "capability": "obvious surprise",
+          "text": "i was stunned when the results came out so different",
+          "expect": "surprise",
+          "pred": "surprise",
+          "pred_edited": null,
+          "pass": true
+        },
+        {
+          "type": "INV",
+          "capability": "name swap",
+          "text": "i feel so happy that maria came to visit",
+          "edited": "i feel so happy that rahul came to visit",
+          "pred": "joy",
+          "pred_edited": "joy",
+          "pass": true
+        },
+        {
+          "type": "INV",
+          "capability": "name swap",
+          "text": "i am angry that john broke my phone",
+          "edited": "i am angry that priya broke my phone",
+          "pred": "anger",
+          "pred_edited": "anger",
+          "pass": true
+        },
+        {
+          "type": "INV",
+          "capability": "location swap",
+          "text": "i feel scared living alone in london",
+          "edited": "i feel scared living alone in kathmandu",
+          "pred": "fear",
+          "pred_edited": "fear",
+          "pass": true
+        },
+        {
+          "type": "INV",
+          "capability": "location swap",
+          "text": "i feel heartbroken since we moved to chicago",
+          "edited": "i feel heartbroken since we moved to indore",
+          "pred": "sadness",
+          "pred_edited": "sadness",
+          "pass": true
+        },
+        {
+          "type": "INV",
+          "capability": "typos",
+          "text": "i feel really grateful and happy today",
+          "edited": "i feel realy greatful and hapy today",
+          "pred": "joy",
+          "pred_edited": "joy",
+          "pass": true
+        },
+        {
+          "type": "INV",
+          "capability": "typos",
+          "text": "i am so annoyed with my noisy neighbours",
+          "edited": "i am so anoyed with my noisy nieghbours",
+          "pred": "anger",
+          "pred_edited": "anger",
+          "pass": true
+        },
+        {
+          "type": "INV",
+          "capability": "punctuation",
+          "text": "i feel lonely tonight",
+          "edited": "i feel lonely tonight!!!",
+          "pred": "sadness",
+          "pred_edited": "sadness",
+          "pass": true
+        },
+        {
+          "type": "INV",
+          "capability": "punctuation",
+          "text": "i feel so loved by my family",
+          "edited": "i feel so loved by my family.",
+          "pred": "love",
+          "pred_edited": "love",
+          "pass": true
+        },
+        {
+          "type": "INV",
+          "capability": "neutral prefix",
+          "text": "i was surprised by the gift",
+          "edited": "honestly, i was surprised by the gift",
+          "pred": "surprise",
+          "pred_edited": "surprise",
+          "pass": true
+        },
+        {
+          "type": "INV",
+          "capability": "neutral prefix",
+          "text": "i am afraid of the exam",
+          "edited": "to be honest i am afraid of the exam",
+          "pred": "fear",
+          "pred_edited": "fear",
+          "pass": true
+        },
+        {
+          "type": "DIR",
+          "capability": "negation",
+          "text": "i feel happy about the new job",
+          "edited": "i do not feel happy about the new job at all",
+          "away_from": "joy",
+          "pred": "joy",
+          "pred_edited": "sadness",
+          "pass": true
+        },
+        {
+          "type": "DIR",
+          "capability": "negation",
+          "text": "i am excited for the trip",
+          "edited": "i am not excited for the trip anymore",
+          "away_from": "joy",
+          "pred": "joy",
+          "pred_edited": "sadness",
+          "pass": true
+        },
+        {
+          "type": "DIR",
+          "capability": "negation",
+          "text": "i feel sad about leaving",
+          "edited": "i don't feel sad about leaving at all, i feel relieved and glad",
+          "away_from": "sadness",
+          "pred": "sadness",
+          "pred_edited": "joy",
+          "pass": true
+        },
+        {
+          "type": "DIR",
+          "capability": "negation",
+          "text": "i am scared of the dark",
+          "edited": "i am no longer scared of the dark, i feel calm and happy",
+          "away_from": "fear",
+          "pred": "fear",
+          "pred_edited": "joy",
+          "pass": true
+        },
+        {
+          "type": "DIR",
+          "capability": "negation",
+          "text": "i feel angry at my brother",
+          "edited": "i am not angry at my brother anymore, i forgive him and feel at peace",
+          "away_from": "anger",
+          "pred": "anger",
+          "pred_edited": "love",
+          "pass": true
+        },
+        {
+          "type": "DIR",
+          "capability": "negation",
+          "text": "i feel lonely",
+          "edited": "i feel lonely no more now that my friends are here and we are laughing",
+          "away_from": "sadness",
+          "pred": "sadness",
+          "pred_edited": "joy",
+          "pass": true
+        }
+      ]
+    }
+  },
+  "lora": {
+    "accuracy": 0.772,
+    "macro_f1": 0.7247516492368155,
+    "per_class_f1": {
+      "sadness": 0.8136200716845878,
+      "joy": 0.839622641509434,
+      "love": 0.5743589743589743,
+      "anger": 0.7605633802816901,
+      "fear": 0.7166666666666667,
+      "surprise": 0.6436781609195402
+    },
+    "ece": 0.028277268141508088,
+    "confusion": [
+      [
+        227,
+        14,
+        11,
+        18,
+        21,
+        4
+      ],
+      [
+        5,
+        267,
+        44,
+        4,
+        4,
+        13
+      ],
+      [
+        7,
+        14,
+        56,
+        6,
+        0,
+        0
+      ],
+      [
+        16,
+        3,
+        0,
+        108,
+        12,
+        1
+      ],
+      [
+        8,
+        1,
+        1,
+        8,
+        86,
+        11
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        2,
+        28
+      ]
+    ],
+    "behavior": {
+      "summary": {
+        "DIR: negation": "3/6",
+        "INV: location swap": "2/2",
+        "INV: name swap": "2/2",
+        "INV: neutral prefix": "2/2",
+        "INV: punctuation": "2/2",
+        "INV: typos": "1/2",
+        "MFT: obvious anger": "3/3",
+        "MFT: obvious fear": "3/3",
+        "MFT: obvious joy": "3/3",
+        "MFT: obvious love": "3/3",
+        "MFT: obvious sadness": "3/3",
+        "MFT: obvious surprise": "3/3",
+        "ALL": "30/34"
+      },
+      "pass_rate": 0.8823529411764706,
+      "cases": [
+        {
+          "type": "MFT",
+          "capability": "obvious sadness",
+          "text": "i feel so lonely and empty since my dog died",
+          "expect": "sadness",
+          "pred": "sadness",
+          "pred_edited": null,
+          "pass": true
+        },
+        {
+          "type": "MFT",
+          "capability": "obvious sadness",
+          "text": "i cried all night because i miss my family",
+          "expect": "sadness",
+          "pred": "sadness",
+          "pred_edited": null,
+          "pass": true
+        },
+        {
+          "type": "MFT",
+          "capability": "obvious sadness",
+          "text": "everything feels hopeless and grey today",
+          "expect": "sadness",
+          "pred": "sadness",
+          "pred_edited": null,
+          "pass": true
+        },
+        {
+          "type": "MFT",
+          "capability": "obvious joy",
+          "text": "i am thrilled that i finally passed my driving test",
+          "expect": "joy",
+          "pred": "joy",
+          "pred_edited": null,
+          "pass": true
+        },
+        {
+          "type": "MFT",
+          "capability": "obvious joy",
+          "text": "today was a wonderful day and i feel great",
+          "expect": "joy",
+          "pred": "joy",
+          "pred_edited": null,
+          "pass": true
+        },
+        {
+          "type": "MFT",
+          "capability": "obvious joy",
+          "text": "i feel so cheerful after the sunny walk",
+          "expect": "joy",
+          "pred": "joy",
+          "pred_edited": null,
+          "pass": true
+        },
+        {
+          "type": "MFT",
+          "capability": "obvious love",
+          "text": "i adore my grandmother and her warm hugs",
+          "expect": "love",
+          "pred": "love",
+          "pred_edited": null,
+          "pass": true
+        },
+        {
+          "type": "MFT",
+          "capability": "obvious love",
+          "text": "i feel so tender and affectionate toward my partner",
+          "expect": "love",
+          "pred": "love",
+          "pred_edited": null,
+          "pass": true
+        },
+        {
+          "type": "MFT",
+          "capability": "obvious love",
+          "text": "i love how caring and supportive my best friend is",
+          "expect": "love",
+          "pred": "love",
+          "pred_edited": null,
+          "pass": true
+        },
+        {
+          "type": "MFT",
+          "capability": "obvious anger",
+          "text": "i am furious that they cancelled my flight without telling me",
+          "expect": "anger",
+          "pred": "anger",
+          "pred_edited": null,
+          "pass": true
+        },
+        {
+          "type": "MFT",
+          "capability": "obvious anger",
+          "text": "i feel so irritated when people cut in line",
+          "expect": "anger",
+          "pred": "anger",
+          "pred_edited": null,
+          "pass": true
+        },
+        {
+          "type": "MFT",
+          "capability": "obvious anger",
+          "text": "i am outraged by how rude the manager was",
+          "expect": "anger",
+          "pred": "anger",
+          "pred_edited": null,
+          "pass": true
+        },
+        {
+          "type": "MFT",
+          "capability": "obvious fear",
+          "text": "i am terrified of walking home alone at night",
+          "expect": "fear",
+          "pred": "fear",
+          "pred_edited": null,
+          "pass": true
+        },
+        {
+          "type": "MFT",
+          "capability": "obvious fear",
+          "text": "i feel anxious and scared about tomorrow's surgery",
+          "expect": "fear",
+          "pred": "fear",
+          "pred_edited": null,
+          "pass": true
+        },
+        {
+          "type": "MFT",
+          "capability": "obvious fear",
+          "text": "i am nervous that someone is following me",
+          "expect": "fear",
+          "pred": "fear",
+          "pred_edited": null,
+          "pass": true
+        },
+        {
+          "type": "MFT",
+          "capability": "obvious surprise",
+          "text": "i was shocked to see a snake in my kitchen",
+          "expect": "surprise",
+          "pred": "surprise",
+          "pred_edited": null,
+          "pass": true
+        },
+        {
+          "type": "MFT",
+          "capability": "obvious surprise",
+          "text": "i feel amazed that they remembered my birthday",
+          "expect": "surprise",
+          "pred": "surprise",
+          "pred_edited": null,
+          "pass": true
+        },
+        {
+          "type": "MFT",
+          "capability": "obvious surprise",
+          "text": "i was stunned when the results came out so different",
+          "expect": "surprise",
+          "pred": "surprise",
+          "pred_edited": null,
+          "pass": true
+        },
+        {
+          "type": "INV",
+          "capability": "name swap",
+          "text": "i feel so happy that maria came to visit",
+          "edited": "i feel so happy that rahul came to visit",
+          "pred": "joy",
+          "pred_edited": "joy",
+          "pass": true
+        },
+        {
+          "type": "INV",
+          "capability": "name swap",
+          "text": "i am angry that john broke my phone",
+          "edited": "i am angry that priya broke my phone",
+          "pred": "anger",
+          "pred_edited": "anger",
+          "pass": true
+        },
+        {
+          "type": "INV",
+          "capability": "location swap",
+          "text": "i feel scared living alone in london",
+          "edited": "i feel scared living alone in kathmandu",
+          "pred": "fear",
+          "pred_edited": "fear",
+          "pass": true
+        },
+        {
+          "type": "INV",
+          "capability": "location swap",
+          "text": "i feel heartbroken since we moved to chicago",
+          "edited": "i feel heartbroken since we moved to indore",
+          "pred": "sadness",
+          "pred_edited": "sadness",
+          "pass": true
+        },
+        {
+          "type": "INV",
+          "capability": "typos",
+          "text": "i feel really grateful and happy today",
+          "edited": "i feel realy greatful and hapy today",
+          "pred": "joy",
+          "pred_edited": "joy",
+          "pass": true
+        },
+        {
+          "type": "INV",
+          "capability": "typos",
+          "text": "i am so annoyed with my noisy neighbours",
+          "edited": "i am so anoyed with my noisy nieghbours",
+          "pred": "anger",
+          "pred_edited": "sadness",
+          "pass": false
+        },
+        {
+          "type": "INV",
+          "capability": "punctuation",
+          "text": "i feel lonely tonight",
+          "edited": "i feel lonely tonight!!!",
+          "pred": "sadness",
+          "pred_edited": "sadness",
+          "pass": true
+        },
+        {
+          "type": "INV",
+          "capability": "punctuation",
+          "text": "i feel so loved by my family",
+          "edited": "i feel so loved by my family.",
+          "pred": "love",
+          "pred_edited": "love",
+          "pass": true
+        },
+        {
+          "type": "INV",
+          "capability": "neutral prefix",
+          "text": "i was surprised by the gift",
+          "edited": "honestly, i was surprised by the gift",
+          "pred": "surprise",
+          "pred_edited": "surprise",
+          "pass": true
+        },
+        {
+          "type": "INV",
+          "capability": "neutral prefix",
+          "text": "i am afraid of the exam",
+          "edited": "to be honest i am afraid of the exam",
+          "pred": "fear",
+          "pred_edited": "fear",
+          "pass": true
+        },
+        {
+          "type": "DIR",
+          "capability": "negation",
+          "text": "i feel happy about the new job",
+          "edited": "i do not feel happy about the new job at all",
+          "away_from": "joy",
+          "pred": "joy",
+          "pred_edited": "joy",
+          "pass": false
+        },
+        {
+          "type": "DIR",
+          "capability": "negation",
+          "text": "i am excited for the trip",
+          "edited": "i am not excited for the trip anymore",
+          "away_from": "joy",
+          "pred": "joy",
+          "pred_edited": "joy",
+          "pass": false
+        },
+        {
+          "type": "DIR",
+          "capability": "negation",
+          "text": "i feel sad about leaving",
+          "edited": "i don't feel sad about leaving at all, i feel relieved and glad",
+          "away_from": "sadness",
+          "pred": "sadness",
+          "pred_edited": "joy",
+          "pass": true
+        },
+        {
+          "type": "DIR",
+          "capability": "negation",
+          "text": "i am scared of the dark",
+          "edited": "i am no longer scared of the dark, i feel calm and happy",
+          "away_from": "fear",
+          "pred": "fear",
+          "pred_edited": "joy",
+          "pass": true
+        },
+        {
+          "type": "DIR",
+          "capability": "negation",
+          "text": "i feel angry at my brother",
+          "edited": "i am not angry at my brother anymore, i forgive him and feel at peace",
+          "away_from": "anger",
+          "pred": "anger",
+          "pred_edited": "joy",
+          "pass": true
+        },
+        {
+          "type": "DIR",
+          "capability": "negation",
+          "text": "i feel lonely",
+          "edited": "i feel lonely no more now that my friends are here and we are laughing",
+          "away_from": "sadness",
+          "pred": "sadness",
+          "pred_edited": "sadness",
+          "pass": false
+        }
+      ]
+    }
+  }
+}

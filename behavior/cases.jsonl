@@ -1,0 +1,34 @@
+{"type": "MFT", "capability": "obvious sadness", "text": "i feel so lonely and empty since my dog died", "expect": "sadness"}
+{"type": "MFT", "capability": "obvious sadness", "text": "i cried all night because i miss my family", "expect": "sadness"}
+{"type": "MFT", "capability": "obvious sadness", "text": "everything feels hopeless and grey today", "expect": "sadness"}
+{"type": "MFT", "capability": "obvious joy", "text": "i am thrilled that i finally passed my driving test", "expect": "joy"}
+{"type": "MFT", "capability": "obvious joy", "text": "today was a wonderful day and i feel great", "expect": "joy"}
+{"type": "MFT", "capability": "obvious joy", "text": "i feel so cheerful after the sunny walk", "expect": "joy"}
+{"type": "MFT", "capability": "obvious love", "text": "i adore my grandmother and her warm hugs", "expect": "love"}
+{"type": "MFT", "capability": "obvious love", "text": "i feel so tender and affectionate toward my partner", "expect": "love"}
+{"type": "MFT", "capability": "obvious love", "text": "i love how caring and supportive my best friend is", "expect": "love"}
+{"type": "MFT", "capability": "obvious anger", "text": "i am furious that they cancelled my flight without telling me", "expect": "anger"}
+{"type": "MFT", "capability": "obvious anger", "text": "i feel so irritated when people cut in line", "expect": "anger"}
+{"type": "MFT", "capability": "obvious anger", "text": "i am outraged by how rude the manager was", "expect": "anger"}
+{"type": "MFT", "capability": "obvious fear", "text": "i am terrified of walking home alone at night", "expect": "fear"}
+{"type": "MFT", "capability": "obvious fear", "text": "i feel anxious and scared about tomorrow's surgery", "expect": "fear"}
+{"type": "MFT", "capability": "obvious fear", "text": "i am nervous that someone is following me", "expect": "fear"}
+{"type": "MFT", "capability": "obvious surprise", "text": "i was shocked to see a snake in my kitchen", "expect": "surprise"}
+{"type": "MFT", "capability": "obvious surprise", "text": "i feel amazed that they remembered my birthday", "expect": "surprise"}
+{"type": "MFT", "capability": "obvious surprise", "text": "i was stunned when the results came out so different", "expect": "surprise"}
+{"type": "INV", "capability": "name swap", "text": "i feel so happy that maria came to visit", "edited": "i feel so happy that rahul came to visit"}
+{"type": "INV", "capability": "name swap", "text": "i am angry that john broke my phone", "edited": "i am angry that priya broke my phone"}
+{"type": "INV", "capability": "location swap", "text": "i feel scared living alone in london", "edited": "i feel scared living alone in kathmandu"}
+{"type": "INV", "capability": "location swap", "text": "i feel heartbroken since we moved to chicago", "edited": "i feel heartbroken since we moved to indore"}
+{"type": "INV", "capability": "typos", "text": "i feel really grateful and happy today", "edited": "i feel realy greatful and hapy today"}
+{"type": "INV", "capability": "typos", "text": "i am so annoyed with my noisy neighbours", "edited": "i am so anoyed with my noisy nieghbours"}
+{"type": "INV", "capability": "punctuation", "text": "i feel lonely tonight", "edited": "i feel lonely tonight!!!"}
+{"type": "INV", "capability": "punctuation", "text": "i feel so loved by my family", "edited": "i feel so loved by my family."}
+{"type": "INV", "capability": "neutral prefix", "text": "i was surprised by the gift", "edited": "honestly, i was surprised by the gift"}
+{"type": "INV", "capability": "neutral prefix", "text": "i am afraid of the exam", "edited": "to be honest i am afraid of the exam"}
+{"type": "DIR", "capability": "negation", "text": "i feel happy about the new job", "edited": "i do not feel happy about the new job at all", "away_from": "joy"}
+{"type": "DIR", "capability": "negation", "text": "i am excited for the trip", "edited": "i am not excited for the trip anymore", "away_from": "joy"}
+{"type": "DIR", "capability": "negation", "text": "i feel sad about leaving", "edited": "i don't feel sad about leaving at all, i feel relieved and glad", "away_from": "sadness"}
+{"type": "DIR", "capability": "negation", "text": "i am scared of the dark", "edited": "i am no longer scared of the dark, i feel calm and happy", "away_from": "fear"}
+{"type": "DIR", "capability": "negation", "text": "i feel angry at my brother", "edited": "i am not angry at my brother anymore, i forgive him and feel at peace", "away_from": "anger"}
+{"type": "DIR", "capability": "negation", "text": "i feel lonely", "edited": "i feel lonely no more now that my friends are here and we are laughing", "away_from": "sadness"}
